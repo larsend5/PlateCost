@@ -24,4 +24,14 @@ public class MenuItem {
         double foodCostPercent = (this.getPlateCost() / this.sellPrice) * 100;
         return foodCostPercent;
     }
+
+    public double getSuggestedPrice(double targetPercent) {
+        if (targetPercent <= 0 || targetPercent >= 100) { throw new IllegalArgumentException("Targeted percentage must be between 1 and 99"); }
+
+        double suggestedPrice = this.getPlateCost() / (targetPercent / 100);
+        return suggestedPrice;
+    }
+
+    public boolean isOverTarget(double targetPercent) { return this.getFoodCostPercent() > targetPercent; }
+
 }

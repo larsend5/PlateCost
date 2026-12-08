@@ -1,13 +1,13 @@
 package com.larsen;
 
 public class RecipeLine {
-    private Ingredient ingredient;
+    private MenuComponent menuComponent;
     private double amount;
 
-    public RecipeLine(Ingredient ingredient, double amount) {
-        this.ingredient = ingredient;
+    public RecipeLine(MenuComponent menuComponent, double amount) {
+        this.menuComponent = menuComponent;
         this.amount = amount;
     }
 
-    public double getCost() { return ingredient.getCostFor(amount); }
+    public double getCost() { return menuComponent.getCostFor(amount); }
 }

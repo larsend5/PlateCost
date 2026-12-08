@@ -2,33 +2,18 @@ package com.larsen;
 
 abstract class MenuComponent {
     private String name;
-    private String category;
 
-    public MenuComponent(String name, String category) {
-        String cleanedName = name.trim();
-
-        if (cleanedName == "" || cleanedName == null) { throw new IllegalArgumentException("Name can not be empty"); }
-        else this.name = cleanedName;
-
-        this.category = category;
+    public MenuComponent(String name) {
+        this.name = name;
     }
 
     public String getName() { return name; }
 
-    public void setName(String name) {
-        String cleanedName = name.trim();
+    public double getCostFor(double amount) { return amount * this.getCostPerUnit(); }
 
-        if (cleanedName == "" || cleanedName == null) { throw new IllegalArgumentException("Name can not be empty"); }
-        else this.name = name;
-    }
+    abstract double getCostPerUnit();
 
-    public String getCategory() { return category; }
+    abstract String getUnitLabel();
 
-    public void setCategory(String category) { this.category = category; }
-
-    public boolean canUseUnit(Unit other) { return getDefaultUnit().isCompatible(other); }
-
-    public abstract void costPer(Unit unit);
-
-    public abstract Unit getDefaultUnit();
+    public String toString() { return name; }
 }

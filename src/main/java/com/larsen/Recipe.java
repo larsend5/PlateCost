@@ -1,19 +1,22 @@
 package com.larsen;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 
-public class Recipe {
-    private String name;
+class Recipe extends MenuComponent {
     private ArrayList<RecipeLine> lines;
+    private double yieldQty;
+    private String yieldUnitLabel;
 
-    public Recipe(String name, ArrayList<RecipeLine> lines) {
-        this.name = name;
+    public Recipe(String name, ArrayList<RecipeLine> lines, double yieldQty, String yieldUnitLabel) {
+        super(name);
         this.lines = lines;
+        this.yieldUnitLabel = yieldUnitLabel;
+
+        if (yieldQty <= 0) { throw new IllegalArgumentException("Yield quantity must be greater than zero"); }
+        else this.yieldQty = yieldQty;
     }
 
-    public void addLine(double amount, Ingredient ingredient) {
-        RecipeLine line = new RecipeLine(ingredient, amount);
+    public void addLine(MenuComponent menuComponent, double amount) {
+        RecipeLine line = new RecipeLine(menuComponent, amount);
         lines.add(line);
     }
 
@@ -27,32 +30,10 @@ public class Recipe {
     }
 
     public ArrayList<RecipeLine> getLines() { return lines; }
-}
 
-// public class Recipe {
-//     private String name;
-//     private Map<Ingredient, Double> ingredients;
-//
-//     public Recipe(String name) {
-//         this.name = name;
-//         this.ingredients = new HashMap<>();
-//     }
-//
-//     public String getName() { return name; }
-//
-//     public void addIngredient(Ingredient ingredient, double quantity) {
-//         ingredients.put(ingredient, quantity);
-//     }
-//
-//     public double getRecipePrice() {
-//         double price = 0;
-//
-//         for (Map.Entry<Ingredient, Double> entry : ingredients.entrySet()) {
-//             Ingredient ingredient = entry.getKey();
-//             double quantity = entry.getValue();
-//             price += entry.getValue() * quantity;
-//         }
-//
-//         return price;
-//     }
-// }
+    @Override
+    public double getCostPerUnit() { return this.getTotalCost() / this.yieldQty; }
+
+    @Override
+    public String getUnitLabel() { return yieldUnitLabel; }
+}

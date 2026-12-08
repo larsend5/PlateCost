@@ -2,8 +2,10 @@ package com.larsen;
 
 public class Testing {
     public static void main(String[] args) {
-        Ingredient wings = new Ingredient("Wings", 10.00, 5.00, "lb");
+        Ingredient mayo = new Ingredient("mayo", 10, 20, "lb");
+        Ingredient burgerBuns = new Ingredient("bun", 20, 20, "buns");
+        Ingredient burgerPatties = new Ingredient("patty", 50, 10, "oz");
 
-        System.out.println("chicken wings: " + wings.getCostPerUnit() + " per lb");
+
     }
 }
