@@ -13,10 +13,12 @@ public class Kitchen {
     }
 
     public void addIngredient(Ingredient ingredient) {
+        if (findIngredient(ingredient.getName()) != null) { throw new IllegalArgumentException(ingredient.getName() + " already exists"); }
         ingredients.add(ingredient);
     }
 
     public void addRecipe(Recipe recipe) {
+        if (findRecipe(recipe.getName()) != null) { throw new IllegalArgumentException(recipe.getName() + " already exists"); }
         recipes.add(recipe);
     }
 
@@ -58,6 +60,20 @@ public class Kitchen {
             if (menuItem.getName().trim().equalsIgnoreCase(cleanedName)) { return menuItem; }
         }
         return null;
+    }
+
+    public Recipe findRecipeUsing(MenuComponent menuComponent) {
+        for (Recipe recipe : recipes) {
+            for (RecipeLine line : recipe.getLines()) {
+                if (line.getMenuComponent() == menuComponent) { return recipe; }
+            }
+        }
+        return null;
+    }
+
+    public void removeIngredient(Ingredient ingredient) {
+        if (this.findRecipeUsing(ingredient) != null) { throw new IllegalArgumentException("Cant delete " + ingredient.getName() + " becasue its being used in " + this.findRecipeUsing(ingredient).getName()); }
+        else ingredients.remove(ingredient);
     }
 
 }

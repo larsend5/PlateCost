@@ -39,13 +39,19 @@ public class App extends Application {
 
         TextField nameField = new TextField();
         nameField.setPromptText("Ingredient");
+        nameField.setPrefWidth(100);
         TextField priceField = new TextField();
-        priceField.setPromptText("cost per unit");
+        priceField.setPromptText("package price");
+        priceField.setPrefWidth(100);
         TextField unitField = new TextField();
-        unitField.setPromptText("Units");
+        unitField.setPromptText("Unit");
+        unitField.setPrefWidth(100);
         TextField quantityField = new TextField();
-        quantityField.setPromptText("Quantity");
+        quantityField.setPromptText("package qty");
+        quantityField.setPrefWidth(100);
         Button addBtn = new Button("Add");
+        Button removeBtn = new Button("Remove");
+        Button updatePriceBtn = new Button("Update price");
         HBox inputRow = new HBox(20, nameField, priceField, unitField, quantityField, addBtn);
         inputRow.setBorder(new Border(new BorderStroke(Color.WHITE, BorderStrokeStyle.DASHED, new CornerRadii(8), new BorderWidths(2))));
         inputRow.setPadding(new Insets(5));
@@ -60,24 +66,66 @@ public class App extends Application {
         TableColumn<Ingredient, String> costCol = new TableColumn<>("Cost per unit");
 
         addBtn.setOnAction(e -> {
-            String name = nameField.getText().trim();
-            String strPrice = priceField.getText().trim();
-            String unit = unitField.getText().trim();
-            String strQuantity = quantityField.getText().trim();
+            try {
+                String name = nameField.getText().trim();
+                String strPrice = priceField.getText().trim();
+                String unit = unitField.getText().trim();
+                String strQuantity = quantityField.getText().trim();
 
-            double price = Double.parseDouble(strPrice);
-            double quantity = Double.parseDouble(strQuantity);
+                double price = Double.parseDouble(strPrice);
+                double quantity = Double.parseDouble(strQuantity);
 
-            Ingredient ingredient = new Ingredient(name, price, quantity, unit);
-            kitchen.addIngredient(ingredient);
-            table.getItems().add(ingredient);
+                Ingredient ingredient = new Ingredient(name, price, quantity, unit);
+                kitchen.addIngredient(ingredient);
+                table.getItems().add(ingredient);
 
-            nameField.setText("");
-            priceField.setText("");
-            unitField.setText("");
-            quantityField.setText("");
-            nameField.requestFocus();
+                nameField.setText("");
+                priceField.setText("");
+                unitField.setText("");
+                quantityField.setText("");
+                nameField.requestFocus();
+                errorLabel.setText("");
+            } catch (NumberFormatException error) {
+                errorLabel.setText("Price and package quantity must be numbers");
+            } catch (IllegalArgumentException error) {
+                errorLabel.setText(error.getMessage());
+            }
+
         });
+
+        removeBtn.setOnAction(e -> {
+            Ingredient selectedRow = table.getSelectionModel().getSelectedItem();
+            if (selectedRow == null) { errorLabel.setText("Select an ingredient first"); }
+            else {
+                try {
+                    kitchen.removeIngredient(selectedRow);
+                    table.getItems().remove(selectedRow);
+                    errorLabel.setText("");
+                } catch (IllegalArgumentException error) {
+                    errorLabel.setText(error.getMessage());
+                }
+            }
+        });
+
+        updatePriceBtn.setOnAction(e -> {
+            Ingredient selectedIngredient = table.getSelectionModel().getSelectedItem();
+            if (selectedIngredient == null) { errorLabel.setText("Select an ingredient first"); }
+            else {
+                try {
+                    String strPrice = priceField.getText().trim();
+                    double newPrice = Double.parseDouble(strPrice);
+                    selectedIngredient.setPurchasePrice(newPrice);
+                    table.refresh();
+                    errorLabel.setText("");
+                } catch (NumberFormatException error) {
+                    errorLabel.setText("Price must be a number");
+                } catch (IllegalArgumentException error) {
+                    errorLabel.setText(error.getMessage());
+                }
+            }
+        });
+
+
 
         nameCol.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getName()));
         priceCol.setCellValueFactory(cell -> new SimpleStringProperty(String.format("$%.2f", cell.getValue().getPurchasePrice())));
@@ -86,15 +134,16 @@ public class App extends Application {
 
         table.getColumns().addAll(nameCol, priceCol, packageCol, costCol);
 
-        VBox center = new VBox(15, recipeRow, inputRow, table);
+        VBox center = new VBox(15, recipeRow, inputRow, new HBox(20, updatePriceBtn, removeBtn), errorLabel, table);
         VBox.setVgrow(table, Priority.ALWAYS);
-        center.setBackground(new Background(new BackgroundFill(backgroundColor, CornerRadii.EMPTY, Insets.EMPTY)));
+        // center.setBackground(new Background(new BackgroundFill(backgroundColor, CornerRadii.EMPTY, Insets.EMPTY)));
+        center.setPadding(new Insets(15));
 
         BorderPane root = new BorderPane();
         root.setLeft(leftSidebar);
         root.setCenter(center);
 
-        Scene scene = new Scene(root, 800, 400);
+        Scene scene = new Scene(root, 950, 550);
 
         primaryStage.setTitle("Plate Cost");
         primaryStage.setScene(scene);
