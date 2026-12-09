@@ -16,13 +16,12 @@ import javafx.scene.paint.Color;
 import javafx.beans.property.SimpleStringProperty;
 
 public class App extends Application {
-    private final Label totalLabel = new Label("Total place cost: $0.00");
-
     @Override
     public void start(Stage primaryStage) {
         Kitchen kitchen = new Kitchen();
 
         InventoryView inventoryView = new InventoryView(kitchen);
+        RecipesView recipesView = new RecipesView(kitchen);
 
         Label sidebarLabel = new Label("PlateCost");
         Button recipesBtn = new Button("Recipes");
@@ -37,6 +36,7 @@ public class App extends Application {
         root.setCenter(inventoryView);
 
         inventoryBtn.setOnAction(e -> root.setCenter(inventoryView));
+        recipesBtn.setOnAction(e -> root.setCenter(recipesView));
 
         Scene scene = new Scene(root, 950, 550);
         primaryStage.setTitle("Plate Cost");

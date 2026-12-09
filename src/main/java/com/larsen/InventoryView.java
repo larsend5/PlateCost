@@ -14,7 +14,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.paint.Color;
 import javafx.beans.property.SimpleStringProperty;
 
-class InventoryView extends VBox{
+class InventoryView extends VBox {
     public InventoryView(Kitchen kitchen) {
         super(15);
         setPadding(new Insets(15));

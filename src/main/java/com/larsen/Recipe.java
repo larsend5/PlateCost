@@ -36,4 +36,6 @@ class Recipe extends MenuComponent {
 
     @Override
     public String getUnitLabel() { return yieldUnitLabel; }
+
+    public double getYieldQuantity() { return yieldQty; }
 }
