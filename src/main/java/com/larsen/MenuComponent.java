@@ -4,7 +4,8 @@ abstract class MenuComponent {
     private String name;
 
     public MenuComponent(String name) {
-        this.name = name;
+        if (name == null || name.isBlank()) { throw new IllegalArgumentException("Name cant be empty"); }
+        this.name = name.trim();
     }
 
     public String getName() { return name; }
