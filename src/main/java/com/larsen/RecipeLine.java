@@ -10,4 +10,8 @@ public class RecipeLine {
     }
 
     public double getCost() { return menuComponent.getCostFor(amount); }
+
+    public MenuComponent getMenuComponent() { return this.menuComponent; }
+
+    public double getAmount() { return this.amount; }
 }

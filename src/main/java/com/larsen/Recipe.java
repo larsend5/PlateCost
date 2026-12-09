@@ -6,9 +6,9 @@ class Recipe extends MenuComponent {
     private double yieldQty;
     private String yieldUnitLabel;
 
-    public Recipe(String name, ArrayList<RecipeLine> lines, double yieldQty, String yieldUnitLabel) {
+    public Recipe(String name, double yieldQty, String yieldUnitLabel) {
         super(name);
-        this.lines = lines;
+        this.lines = new ArrayList<>();
         this.yieldUnitLabel = yieldUnitLabel;
 
         if (yieldQty <= 0) { throw new IllegalArgumentException("Yield quantity must be greater than zero"); }

@@ -7,12 +7,16 @@ class Ingredient extends MenuComponent {
 
     public Ingredient(String name, double purchasePrice, double packageQty, String unitLabel) {
         super(name);
-        this.purchasePrice = purchasePrice;
-        this.packageQty = packageQty;
-        this.unitLabel = unitLabel;
-    }
 
-    public String getName() { return this.name; }
+        if (purchasePrice < 0) { throw new IllegalArgumentException("Purchase price must be zero or greater"); }
+        else this.purchasePrice = purchasePrice;
+
+        if (packageQty <= 0) { throw new IllegalArgumentException("Package quantity must be greater than zero"); }
+        else this.packageQty = packageQty;
+
+        if (unitLabel.trim().isBlank()) { throw new IllegalArgumentException("Unit label can not be blank"); }
+        else this.unitLabel = unitLabel;
+    }
 
     @Override
     public double getCostPerUnit() { return purchasePrice / packageQty; }
@@ -20,5 +24,12 @@ class Ingredient extends MenuComponent {
     @Override
     public String getUnitLabel() { return unitLabel; }
 
-    public void setPurchasePrice(double purchasePrice) { this.purchasePrice = purchasePrice; }
+    public void setPurchasePrice(double purchasePrice) {
+        if (purchasePrice < 0) { throw new IllegalArgumentException("Purchase price must be greater than zero"); }
+        else this.purchasePrice = purchasePrice;
+    }
+
+    public double getPurchasePrice() { return this.purchasePrice; }
+
+    public double getPackageQty() { return this.packageQty; }
 }

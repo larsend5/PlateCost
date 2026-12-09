@@ -34,4 +34,11 @@ public class MenuItem {
 
     public boolean isOverTarget(double targetPercent) { return this.getFoodCostPercent() > targetPercent; }
 
+    public String getName() { return this.name; }
+
+    public double getSellPrice() { return this.sellPrice; }
+
+    public Recipe getRecipe() { return this.recipe; }
+
+    public void setSellPrice(double sellPrice) { this.sellPrice = sellPrice; }
 }

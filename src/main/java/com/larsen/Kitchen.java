@@ -29,4 +29,35 @@ public class Kitchen {
     public ArrayList<Recipe> getRecipes() { return this.recipes; }
 
     public ArrayList<MenuItem> getMenuItems() { return this.menuItems; }
+
+    public Ingredient findIngredient(String name) {
+        if (name == null) { return null; }
+
+        String cleanedName = name.trim();
+        for (Ingredient ingredient : ingredients) {
+            if (ingredient.getName().trim().equalsIgnoreCase(cleanedName)) { return ingredient; }
+        }
+        return null;
+    }
+
+    public Recipe findRecipe(String name) {
+        if (name == null) { return null; }
+
+        String cleanedName = name.trim();
+        for (Recipe recipe : recipes) {
+            if (recipe.getName().trim().equalsIgnoreCase(cleanedName)) { return recipe; }
+        }
+        return null;
+    }
+
+    public MenuItem findMenuItem(String name) {
+        if (name == null) { return null; }
+
+        String cleanedName = name.trim();
+        for (MenuItem menuItem : menuItems) {
+            if (menuItem.getName().trim().equalsIgnoreCase(cleanedName)) { return menuItem; }
+        }
+        return null;
+    }
+
 }
