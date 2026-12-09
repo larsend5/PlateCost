@@ -1,24 +1,17 @@
  package com.larsen;
 
 import javafx.application.Application;
-import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.layout.*;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TableColumn;
 import javafx.scene.paint.Color;
-import javafx.beans.property.SimpleStringProperty;
 
 public class App extends Application {
     @Override
     public void start(Stage primaryStage) {
-        Kitchen kitchen = new Kitchen();
+        Kitchen kitchen = Testing.createKitchen();
 
         InventoryView inventoryView = new InventoryView(kitchen);
         RecipesView recipesView = new RecipesView(kitchen);
@@ -27,7 +20,7 @@ public class App extends Application {
         Button recipesBtn = new Button("Recipes");
         Button inventoryBtn = new Button("Inventory");
         Button settingsBtn = new Button("Settings");
-        VBox leftSidebar = new VBox(20, sidebarLabel, recipesBtn, inventoryBtn, settingsBtn);
+        VBox leftSidebar = new VBox(20, sidebarLabel, inventoryBtn, recipesBtn, settingsBtn);
         leftSidebar.setBorder(new Border(new BorderStroke(Color.WHITE, BorderStrokeStyle.DASHED, new CornerRadii(8), new BorderWidths(2))));
         leftSidebar.setMinSize(200, 200);
 
@@ -36,7 +29,10 @@ public class App extends Application {
         root.setCenter(inventoryView);
 
         inventoryBtn.setOnAction(e -> root.setCenter(inventoryView));
-        recipesBtn.setOnAction(e -> root.setCenter(recipesView));
+        recipesBtn.setOnAction(e -> {
+            recipesView.refresh();
+            root.setCenter(recipesView);
+        });
 
         Scene scene = new Scene(root, 950, 550);
         primaryStage.setTitle("Plate Cost");

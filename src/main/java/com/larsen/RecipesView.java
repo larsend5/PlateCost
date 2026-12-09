@@ -65,6 +65,7 @@ class RecipesView extends VBox {
 
                 listView.getSelectionModel().select(recipe);
                 showRecipe(recipe);
+                refreshChoices();
 
                 nameField.setText("");
                 quantityField.setText("");
@@ -85,8 +86,6 @@ class RecipesView extends VBox {
         amountCol.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getAmount() + " " + cell.getValue().getMenuComponent().getUnitLabel()));
         costCol.setCellValueFactory(cell -> new SimpleStringProperty(String.format("$%.2f", cell.getValue().getCost())));
 
-        listView.getItems().addAll(kitchen.getRecipes());
-        listView.setPrefWidth(200);
         listView.setPlaceholder(new Label("No recipes yet"));
 
         table.getColumns().addAll(itemCol, amountCol, costCol);
@@ -137,7 +136,7 @@ class RecipesView extends VBox {
             }
         });
 
-        getChildren().addAll(title, information, formRow, errorLabel);
+        getChildren().addAll(title, formRow, errorLabel, main);
         refreshChoices();
         listView.getSelectionModel().selectFirst();
         showRecipe(listView.getSelectionModel().getSelectedItem());
@@ -155,7 +154,7 @@ class RecipesView extends VBox {
         nameLabel.setText(recipe.getName());
         table.getItems().setAll(recipe.getLines());
         yieldLabel.setText("Makes " + recipe.getYieldQuantity() + " " + recipe.getUnitLabel());
-        totalLabel.setText(String.format("Total: $%.2f ($%.2 / %s)", recipe.getTotalCost(), recipe.getCostPerUnit(), recipe.getUnitLabel()));
+        totalLabel.setText(String.format("Total: $%.2f   ($%.2f / %s)", recipe.getTotalCost(), recipe.getCostPerUnit(), recipe.getUnitLabel()));
     }
 
     private void refreshChoices() {
